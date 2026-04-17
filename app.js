@@ -57,9 +57,9 @@ app.use((req, res, next) => {
 // MongoDB Connection
 // ======================
 mongoose.connect('mongodb://127.0.0.1:27017/alomfile')
-    .then(() => console.log("✅ MongoDB Connected Successfully"))
+    .then(() => console.log("MongoDB Connected Successfully"))
     .catch(err => {
-        console.log("❌ MongoDB Connection Error:", err.message);
+        console.log("MongoDB Connection Error:", err.message);
     });
 
 
@@ -78,5 +78,5 @@ app.use("/", loginRoutes);
 // Server Start
 // ======================
 app.listen(port, () => {
-    console.log(`🚀 Server running on http://localhost:${port}`);
+    console.log(` Server running on http://localhost:${port}`);
 });

@@ -28,12 +28,12 @@ const LandSchema = new mongoose.Schema(
 
     totalPrice: {
       type: Number,
-      // Remove required validation since it's auto-calculated in pre-save hook
     },
 
-    image: {
-      type: String,
-      default: "/uploads/default.jpg",
+    // 🔥 FIX: SINGLE IMAGE → MULTIPLE IMAGES
+    images: {
+      type: [String],   // array of images
+      default: [],
     },
 
     roadSide: {
@@ -67,6 +67,7 @@ LandSchema.pre("save", function (next) {
   if (this.size && this.pricePerSqft) {
     this.totalPrice = this.size * this.pricePerSqft;
   }
+  next();
 });
 
 export default mongoose.model("Land", LandSchema);
