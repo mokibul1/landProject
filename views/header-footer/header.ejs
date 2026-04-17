@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="/style/header.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <title>LandFinder</title>
+
+    <style>
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.55rem;
+            color: #1a3c6e !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: #2c3e50 !important;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #0d6efd !important;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(to right, #0d6efd, #3b82f6);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .search-box {
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+        }
+
+        .search-box:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+            outline: none;
+        }
+
+        .search-btn {
+            border-radius: 50px;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #0d6efd, #3b82f6);
+            border: none;
+        }
+
+        .auth-btn {
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        .btn-login {
+            border: 2px solid #0d6efd;
+            color: #0d6efd;
+            background: transparent;
+        }
+
+        .btn-login:hover {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #0d6efd, #3b82f6);
+            color: white;
+            border: none;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            border: none;
+        }
+
+        .btn-logout:hover {
+            background: #bb2d3b;
+        }
+
+        @media (max-width: 992px) {
+            .auth-buttons {
+                margin-top: 15px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4 py-3">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="/">
+                🌱 <span>LandFinder</span>
+            </a>
+
+            <!-- Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Nav -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between w-100 gap-3 mt-3 mt-lg-0">
+
+                    <!-- Search -->
+                    <form action="/search" method="get" class="d-flex flex-grow-1 justify-content-center">
+                        <div class="input-group" style="max-width: 420px;">
+                            <input type="text" name="query" class="form-control search-box" 
+                                   placeholder="Search by location, area, or price...">
+                            <button type="submit" class="btn btn-primary search-btn">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Links -->
+                    <ul class="navbar-nav ms-lg-auto text-center mb-3 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/lands">Lands</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+                    </ul>
+
+                    <!-- Auth Buttons -->
+                    <div class="d-flex gap-2 auth-buttons">
+                        <% if (!user) { %>
+                            <a href="/login" class="btn auth-btn btn-login">Login</a>
+                            <a href="/signup" class="btn auth-btn btn-signup">Sign Up</a>
+                        <% } else { %>
+                            <a href="/logout" class="btn auth-btn btn-logout">Logout</a>
+                        <% } %>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

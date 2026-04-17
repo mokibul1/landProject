@@ -1,0 +1,62 @@
+<%- include("./header-footer/header")  %>
+<link rel="stylesheet" href="/style/contact.css">
+
+<div class="contact-wrapper">
+
+  <!-- ✅ Success / Error Message -->
+<% if (message) { %>
+  <div class="alert alert alert-danger" <%= success ? 'alert-success' : 'alert-error' %>" id="alertBox">
+    
+    <span><%= message %></span>
+
+    <!-- Cross Button -->
+    <button onclick="closeAlert()" class="close-btn">×</button>
+  </div>
+<% } %>
+
+  <!-- ✅ Form -->
+  <form class="contact-form" action="/contact" method="POST">
+    <h2>Get In Touch</h2>
+    <p class="subtitle">We would love to hear from you</p>
+
+    <div class="form-grid">
+
+      <div class="input-box">
+        <label>First Name</label>
+        <input type="text" name="firstName" required>
+      </div>
+
+      <div class="input-box">
+        <label>Last Name</label>
+        <input type="text" name="lastName" required>
+      </div>
+
+      <div class="input-box">
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile" required>
+      </div>
+
+      <div class="input-box">
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+      </div>
+
+      <div class="input-box full">
+        <label>Message</label>
+        <textarea name="message" rows="5" required></textarea>
+      </div>
+
+    </div>
+
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+<script>
+function closeAlert() {
+    const alertBox = document.getElementById("alertBox");
+    if (alertBox) {
+        alertBox.style.display = "none";
+    }
+}
+</script>
+<%- include("./header-footer/footer")  %>

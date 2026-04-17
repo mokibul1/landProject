@@ -1,0 +1,62 @@
+<%- includ()  %>
+
+
+<div class="container">
+    <h2>Add New Land</h2>
+
+    <form action="/admin/lands" method="POST" id="landForm">
+        
+        <input type="text" name="title" placeholder="Land Title" required>
+
+        <input type="text" name="location" placeholder="Location" required>
+
+        <input type="number" name="size" id="size" placeholder="Size (sqft)" required>
+
+        <input type="number" name="pricePerSqft" id="pricePerSqft" placeholder="Price per sqft" required>
+
+        <input type="text" id="totalPrice" placeholder="Total Price (auto)" readonly>
+
+        <input type="text" name="image" placeholder="Image URL">
+
+        <select name="roadSide">
+            <option value="Both">Both Side Road</option>
+            <option value="Left">Left</option>
+            <option value="Right">Right</option>
+            <option value="Corner">Corner</option>
+        </select>
+
+        <select name="direction">
+            <option value="South Facing">South Facing</option>
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="East">East</option>
+            <option value="West">West</option>
+        </select>
+
+        <select name="status">
+            <option value="Available">Available</option>
+            <option value="Sold">Sold</option>
+            <option value="Booked">Booked</option>
+        </select>
+
+        <textarea name="description" placeholder="Description"></textarea>
+
+        <button type="submit">Save Land</button>
+    </form>
+</div>
+
+<script >
+    const sizeInput = document.getElementById('size');
+const priceInput = document.getElementById('pricePerSqft');
+const totalPrice = document.getElementById('totalPrice');
+
+function calculateTotal() {
+    const size = parseFloat(sizeInput.value) || 0;
+    const price = parseFloat(priceInput.value) || 0;
+    totalPrice.value = size * price;
+}
+
+sizeInput.addEventListener('input', calculateTotal);
+priceInput.addEventListener('input', calculateTotal);
+</script>
+

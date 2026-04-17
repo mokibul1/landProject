@@ -1,0 +1,196 @@
+<%- include("../header-footer/header") %>
+
+<div class="min-h-screen bg-slate-50 flex items-center justify-center p-6 font-sans">
+
+  <div class="w-full max-w-4xl bg-white/80 backdrop-blur-md rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white p-8 sm:p-12 relative overflow-hidden">
+    
+    <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-indigo-50 rounded-full blur-3xl opacity-50"></div>
+    <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-amber-50 rounded-full blur-3xl opacity-50"></div>
+
+    <div class="relative mb-10">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight text-center">
+        🏡 <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">Add New Property</span>
+      </h2>
+      <p class="text-center text-slate-500 mt-2 font-medium">Create a premium listing for your exclusive land.</p>
+      <div class="w-20 h-1.5 bg-indigo-600 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <form action="/admin/lands" method="POST" enctype="multipart/form-data" class="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+
+      <div class="space-y-1">
+        <label class="label-text">Land Title</label>
+        <input type="text" name="title" placeholder="e.g. Royal Green Valley" class="luxury-input" required>
+      </div>
+
+      <div class="space-y-1">
+        <label class="label-text">Location</label>
+        <input type="text" name="location" placeholder="e.g. Gulshan, Dhaka" class="luxury-input" required>
+      </div>
+
+      <div class="space-y-1">
+        <label class="label-text">Size (sqft)</label>
+        <input type="number" name="size" id="size" placeholder="0.00" class="luxury-input" min="0" step="any" required>
+      </div>
+
+      <div class="space-y-1">
+        <label class="label-text">Price per sqft</label>
+        <input type="number" name="pricePerSqft" id="pricePerSqft" placeholder="0.00" class="luxury-input" min="0" step="any" required>
+      </div>
+
+      <div class="md:col-span-2 bg-indigo-50/50 p-6 rounded-2xl border border-indigo-100 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-bold text-indigo-900 uppercase tracking-wider">Estimated Total Investment</p>
+          <p class="text-xs text-indigo-500">Auto-calculated based on size and rate</p>
+        </div>
+        <div class="text-2xl font-black text-indigo-700">
+          ৳ <input type="text" id="totalPrice" class="bg-transparent border-none w-40 text-right focus:ring-0 inline-block" readonly value="0">
+        </div>
+      </div>
+
+      <div class="md:col-span-2 space-y-1">
+         <label class="label-text">Land Preview Image</label>
+         <div class="luxury-file-wrapper">
+           <input type="file" name="image" accept="image/*" class="file-input-hidden" id="landImg" required>
+           <label for="landImg" class="flex items-center justify-center space-x-3 cursor-pointer">
+             <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.587-1.587a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+             <span class="text-slate-600 font-medium">Click to upload high-resolution image</span>
+           </label>
+         </div>
+      </div>
+
+      <div class="space-y-1">
+        <label class="label-text">Road Access</label>
+        <select name="roadSide" class="luxury-input appearance-none">
+          <option value="" disabled selected>Select Road Side</option>
+          <option value="Both">Both Sides</option>
+          <option value="Left">Left Side</option>
+          <option value="Right">Right Side</option>
+          <option value="Corner">Corner Plot</option>
+        </select>
+      </div>
+
+      <div class="space-y-1">
+        <label class="label-text">Direction Facing</label>
+        <select name="direction" class="luxury-input appearance-none">
+          <option value="" disabled selected>Select Direction</option>
+          <option value="South Facing">South Facing</option>
+          <option value="North">North</option>
+          <option value="South">South</option>
+          <option value="East">East</option>
+          <option value="West">West</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-2 space-y-1">
+        <label class="label-text">Listing Status</label>
+        <select name="status" class="luxury-input appearance-none !bg-indigo-900 !text-white">
+          <option value="Available">Available for Sale</option>
+          <option value="Booked">Reserved / Booked</option>
+          <option value="Sold">Sold Out</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-2 space-y-1">
+        <label class="label-text">Detailed Description</label>
+        <textarea name="description" placeholder="Describe the uniqueness of this land..."
+          class="luxury-input h-32 resize-none"></textarea>
+      </div>
+
+      <button type="submit"
+        class="md:col-span-2 mt-4 bg-slate-900 hover:bg-indigo-600 text-white font-bold py-5 rounded-2xl shadow-2xl transition-all duration-300 transform hover:-translate-y-1 active:scale-95 flex items-center justify-center space-x-2">
+        <span>Publish Luxury Listing</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .label-text {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 0.5rem;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  .luxury-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    font-size: 1rem;
+    color: #1e293b;
+  }
+
+  .luxury-input:focus {
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  }
+
+  .luxury-file-wrapper {
+    position: relative;
+    padding: 2rem;
+    border: 2px dashed #cbd5e1;
+    border-radius: 1rem;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+  }
+
+  .luxury-file-wrapper:hover {
+    border-color: #6366f1;
+    background: #f5f3ff;
+  }
+
+  .file-input-hidden {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* Remove arrows from number inputs */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+</style>
+
+<script>
+  // Script logic remains same but with better formatting
+  const sizeInput = document.getElementById('size');
+  const priceInput = document.getElementById('pricePerSqft');
+  const totalDisplay = document.getElementById('totalPrice');
+
+  function calculateTotal() {
+    const size = parseFloat(sizeInput.value) || 0;
+    const pricePerSqft = parseFloat(priceInput.value) || 0;
+    const total = size * pricePerSqft;
+
+    if (total > 0) {
+      totalDisplay.value = total.toLocaleString('en-IN', { maximumFractionDigits: 2 }); 
+    } else {
+      totalDisplay.value = "0";
+    }
+  }
+
+  sizeInput.addEventListener('input', calculateTotal);
+  priceInput.addEventListener('input', calculateTotal);
+</script>
+
+<%- include("../header-footer/footer") %>
